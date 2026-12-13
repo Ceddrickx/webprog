@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Programming Midterm Reviewer — Zero-to-Hero Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-alt: #16223b;
+      --border: #253556;
+      --text: #e8eef9;
+      --muted: #9fb0cc;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --good: #34d399;
+      --good-dim: rgba(52, 211, 153, 0.14);
+      --bad: #fb7185;
+      --bad-dim: rgba(251, 113, 133, 0.14);
+      --warn: #fbbf24;
+      --warn-dim: rgba(251, 191, 36, 0.12);
+      --code-bg: #070c17;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --text-h2: 1.5rem;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.7;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Single-Line Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .score-readout {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .segmented button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      cursor: pointer;
+      padding: 4px 6px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 160ms ease;
+    }
+
+    .reset-link:hover {
+      color: var(--text);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Sidebar Learning Roadmap */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .sidebar-title {
+      margin: 0 0 14px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .roadmap-group {
+      margin-bottom: 14px;
+    }
+
+    .roadmap-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .roadmap-phase {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .roadmap-links {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 10px;
+      border-left: 1px solid var(--border);
+      display: grid;
+      gap: 4px;
+    }
+
+    .roadmap-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .roadmap-links a:hover,
+    .roadmap-links a.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .q-status {
+      font-variant-numeric: tabular-nums;
+      font-size: var(--text-sm);
+      opacity: 0.85;
+    }
+
+    /* Main Content Column */
+    .content {
+      min-width: 0;
+      display: grid;
+      gap: 40px;
+    }
+
+    .doc-intro {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-intro h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .doc-intro p {
+      margin: 0 0 16px;
+      max-width: 65ch;
+      color: var(--muted);
+    }
+
+    .big-picture-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .phase-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .phase-tile strong {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .phase-tile span {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Module Sections */
+    .module {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .module h2 {
+      margin: 0 0 10px;
+      font-size: var(--text-h2);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .module h3 {
+      margin: 24px 0 10px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .module p,
+    .module ul,
+    .module ol {
+      max-width: 65ch;
+      margin: 0 0 14px;
+    }
+
+    .module ul,
+    .module ol {
+      padding-left: 22px;
+    }
+
+    .module li {
+      margin-bottom: 6px;
+    }
+
+    /* Callouts without nested card cages */
+    .analogy-block {
+      background: var(--accent-dim);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0 20px;
+      max-width: 65ch;
+    }
+
+    .analogy-block strong {
+      color: var(--accent);
+    }
+
+    .watchout-block {
+      background: var(--warn-dim);
+      border-left: 3px solid var(--warn);
+      padding: 12px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0 20px;
+      max-width: 65ch;
+      font-size: var(--text-sm);
+    }
+
+    .watchout-block strong {
+      color: var(--warn);
+    }
+
+    /* Code & Tables */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      max-width: 100%;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+      color: #e2e8f0;
+      margin: 12px 0 18px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #bae6fd;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .term-comment {
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .term-cmd {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .term-out {
+      color: #34d399;
+    }
+
+    .table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td:first-child {
+      color: var(--text);
+    }
+
+    /* Flow Diagrams & Visualizers */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: var(--text-sm);
+    }
+
+    .flow-step strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .flow-step code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .flow-step span {
+      color: var(--muted);
+      display: block;
+      line-height: 1.45;
+    }
+
+    .url-anatomy {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0 18px;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+    }
+
+    .url-part {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .url-part small {
+      display: block;
+      font-family: var(--font-sans);
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* Interactive Box Model Playground */
+    .playground {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 16px 0 22px;
+    }
+
+    .playground-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: var(--text-sm);
+    }
+
+    .playground-controls label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .playground-controls select,
+    .playground-controls input[type="number"],
+    .playground-controls input[type="text"] {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+    }
+
+    .box-visual-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .box-diagram {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px dashed var(--warn);
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: var(--text-sm);
+    }
+
+    .box-border-layer {
+      background: rgba(56, 189, 248, 0.2);
+      border: 3px solid var(--accent);
+      padding: 12px;
+      border-radius: 4px;
+    }
+
+    .box-content-layer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      color: var(--text);
+    }
+
+    .box-math {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .box-math strong {
+      color: var(--good);
+      font-size: var(--text-body);
+    }
+
+    /* Interactive Quizzes */
+    .quiz-section {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quiz-section h3 {
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    .question-block {
+      margin-bottom: 22px;
+    }
+
+    .question-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-prompt {
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: var(--text);
+      max-width: 65ch;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 8px;
+      max-width: 65ch;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .option-btn:focus-visible,
+    .segmented button:focus-visible,
+    .reset-link:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .option-btn.is-correct {
+      background: var(--good-dim);
+      border-color: var(--good);
+      color: var(--good);
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--bad-dim);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .feedback-msg {
+      margin-top: 8px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      max-width: 65ch;
+      min-height: 1.4em;
+    }
+
+    .feedback-msg.ok {
+      color: var(--good);
+    }
+
+    .feedback-msg.err {
+      color: var(--bad);
+    }
+
+    /* Study-Only vs Q&A-Only Modes */
+    body.study-only .quiz-section,
+    body.study-only #answer-key {
+      display: none;
+    }
+
+    body.quiz-only .doc-intro,
+    body.quiz-only .module > :not(h2):not(.quiz-section) {
+      display: none;
+    }
+
+    body.quiz-only .quiz-section {
+      margin-top: 12px;
+      padding-top: 14px;
+    }
+
+    /* Collapsible Answer Key */
+    details.answer-key {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+    }
+
+    details.answer-key summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.answer-key summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .key-grid {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .key-grid strong {
+      color: var(--text);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .big-picture-grid,
+      .flow-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .topbar-controls {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .segmented button {
+        padding: 5px 9px;
+        font-size: 0.8125rem;
+      }
+
+      .workspace {
+        padding: 20px 16px 64px;
+      }
+
+      .module {
+        padding: 20px 16px;
+      }
+
+      .big-picture-grid,
+      .flow-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="study-only">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Web Programming Midterm Reviewer</div>
+      <div class="topbar-controls">
+        <span class="score-readout" id="scoreReadout">Score: 0 / 44</span>
+        <div class="segmented" role="group" aria-label="View mode">
+          <button type="button" id="btnStudy" aria-pressed="true">Full Study</button>
+          <button type="button" id="btnQuiz" aria-pressed="false">Q&amp;A Practice</button>
+        </div>
+        <button type="button" class="reset-link" id="btnReset">Reload &amp; Clear Answers</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Study roadmap">
+      <h2 class="sidebar-title">Your Learning Roadmap</h2>
+
+      <div class="roadmap-group">
+        <div class="roadmap-phase">Phase 1: Tools &amp; How the Web Works</div>
+        <ul class="roadmap-links">
+          <li><a href="#m1"><span>1. Git &amp; GitHub</span><span class="q-status" data-mod="m1">0/2</span></a></li>
+          <li><a href="#m2"><span>2. Web Basics</span><span class="q-status" data-mod="m2">0/2</span></a></li>
+        </ul>
+      </div>
+
+      <div class="roadmap-group">
+        <div class="roadmap-phase">Phase 2: Building Content (HTML)</div>
+        <ul class="roadmap-links">
+          <li><a href="#m3"><span>3. Page Structure</span><span class="q-status" data-mod="m3">0/2</span></a></li>
+          <li><a href="#m4"><span>4. Semantic HTML &amp; Forms</span><span class="q-status" data-mod="m4">0/2</span></a></li>
+        </ul>
+      </div>
+
+      <div class="roadmap-group">
+        <div class="roadmap-phase">Phase 3: Styling &amp; Layout (CSS)</div>
+        <ul class="roadmap-links">
+          <li><a href="#m5"><span>5. Syntax &amp; Selectors</span><span class="q-status" data-mod="m5">0/2</span></a></li>
+          <li><a href="#m6"><span>6. Cascade &amp; Box Model</span><span class="q-status" data-mod="m6">0/2</span></a></li>
+        </ul>
+      </div>
+
+      <div class="roadmap-group">
+        <div class="roadmap-phase">Phase 4: Logic &amp; Behavior (JS / JavaScript)</div>
+        <ul class="roadmap-links">
+          <li><a href="#m7"><span>7. Variables &amp; Operators</span><span class="q-status" data-mod="m7">0/2</span></a></li>
+          <li><a href="#m8"><span>8. Conditions &amp; Functions</span><span class="q-status" data-mod="m8">0/2</span></a></li>
+        </ul>
+      </div>
+
+      <div class="roadmap-group">
+        <div class="roadmap-phase">Review</div>
+        <ul class="roadmap-links">
+          <li><a href="#answer-key"><span>Full Answer Key (44 Questions)</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="doc-intro">
+        <h1>Learn Web Programming From Zero</h1>
+        <p>
+          Review the concepts, study every code example, and answer all 16 practice questions.
+          Focus on explaining <strong>why</strong> code works, predicting its output, diagnosing errors, and choosing solutions that meet the requirements.
+        </p>
+
+        <div class="big-picture-grid beginner-only">
+          <div class="phase-tile">
+            <strong>1. Git + Web</strong>
+            <span>Save code safely and understand how browsers fetch pages from servers.</span>
+          </div>
+          <div class="phase-tile">
+            <strong>2. HTML (Skeleton)</strong>
+            <span>Put headings, links, images, lists, tables, and forms on the page.</span>
+          </div>
+          <div class="phase-tile">
+            <strong>3. CSS (Style)</strong>
+            <span>Choose which elements to color, space, and size using rules and boxes.</span>
+          </div>
+          <div class="phase-tile">
+            <strong>4. JavaScript (Brain)</strong>
+            <span>Store values, compare data types, make decisions, and return results.</span>
+          </div>
+        </div>
+
+        <div class="table-wrap beginner-only" style="margin-top: 20px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Acronym / Abbreviation</th>
+                <th>Full Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>URL</code></td><td>Uniform Resource Locator (a web address)</td></tr>
+              <tr><td><code>HTTP</code></td><td>HyperText Transfer Protocol</td></tr>
+              <tr><td><code>HTTPS</code></td><td>HyperText Transfer Protocol Secure</td></tr>
+              <tr><td><code>TLS / SSL</code></td><td>Transport Layer Security / Secure Sockets Layer (encryption for HTTPS)</td></tr>
+              <tr><td><code>HTML</code></td><td>HyperText Markup Language</td></tr>
+              <tr><td><code>CSS</code></td><td>Cascading Style Sheets</td></tr>
+              <tr><td><code>JS</code></td><td>JavaScript</td></tr>
+              <tr><td><code>ID</code></td><td>Identifier (a unique name for one HTML element)</td></tr>
+              <tr><td><code>UTF-8</code></td><td>Unicode Transformation Format - 8-bit (standard text encoding)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODULE 1 -->
+      <article id="m1" class="module">
+        <h2>1. Introduction to Git and GitHub</h2>
+        <p>
+          <strong>Git</strong> is a version control system that records changes to project files.
+          <strong>GitHub</strong> hosts repositories online so developers can collaborate and access project history.
+        </p>
+
+        <div class="analogy-block beginner-only">
+          <strong>Zero-Knowledge Analogy:</strong> Think of writing an essay. <strong>Git</strong> is a local "Save Checkpoint" time machine locally so you can undo mistakes anytime. <strong>GitHub</strong> is an online vault (like Google Drive for code) where you upload those checkpoints so others can see them.
+        </div>
+
+        <h3>The 4 Places Your Code Lives</h3>
+        <div class="flow-strip">
+          <div class="flow-step">
+            <strong>1. Working Directory</strong>
+            <span>Your desk. Files you are currently editing.</span>
+          </div>
+          <div class="flow-step">
+            <strong>2. Staging Area</strong>
+            <span>A cardboard box holding selected changes for the next commit.</span>
+          </div>
+          <div class="flow-step">
+            <strong>3. Local Repository</strong>
+            <span>Your local history book storing every committed snapshot.</span>
+          </div>
+          <div class="flow-step">
+            <strong>4. Remote Repository</strong>
+            <span>GitHub online. Receives commits only when you push.</span>
+          </div>
+        </div>
+
+        <h3>Essential Git Commands</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Git command / term</th>
+                <th>Official purpose</th>
+                <th class="beginner-only">In plain English</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>git init</code></td>
+                <td>Initialize a local repository.</td>
+                <td class="beginner-only">Turn this folder into a Git-tracked project.</td>
+              </tr>
+              <tr>
+                <td><code>git clone URL</code></td>
+                <td>Copy an existing repository.</td>
+                <td class="beginner-only">Download someone else's project to your local machine.</td>
+              </tr>
+              <tr>
+                <td><code>git status</code></td>
+                <td>Inspect tracked, untracked, modified, and staged files.</td>
+                <td class="beginner-only">Ask Git: "What changed and what is in the box right now?"</td>
+              </tr>
+              <tr>
+                <td><code>git add file</code></td>
+                <td>Stage a specific file for the next commit.</td>
+                <td class="beginner-only">Put just one named file into the box.</td>
+              </tr>
+              <tr>
+                <td><code>git add .</code></td>
+                <td>Stage changes within the current directory.</td>
+                <td class="beginner-only">Put every changed file in this folder into the box.</td>
+              </tr>
+              <tr>
+                <td><code>git commit -m "Message"</code></td>
+                <td>Record a snapshot of staged changes locally.</td>
+                <td class="beginner-only">Tape the box shut and save a permanent local checkpoint.</td>
+              </tr>
+              <tr>
+                <td><code>git push origin main</code></td>
+                <td>Send local main-branch commits to the configured remote.</td>
+                <td class="beginner-only">Upload your saved local checkpoints to GitHub.</td>
+              </tr>
+              <tr>
+                <td><code>git pull origin main</code></td>
+                <td>Fetch and integrate remote changes from main.</td>
+                <td class="beginner-only">Download new checkpoints from GitHub to your local machine.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Example Workflow</h3>
+        <pre><code>git status
+git add about.html
+git commit -m "Improve About page"
+git push origin main</code></pre>
+
+        <h3>Sample Scenario 1: Save Only One Finished File (Directory Tree + Terminal)</h3>
+        <p>
+          You edited <code>about.html</code> (finished) and <code>notes.txt</code> (unfinished), and you want to commit <strong>only</strong> <code>about.html</code>.
+        </p>
+        <pre><code>my-website/
+├── .git/
+├── index.html
+├── about.html    &lt;-- (edited &amp; finished)
+└── notes.txt     &lt;-- (edited &amp; unfinished)</code></pre>
+        <pre><code>$ git status
+On branch main
+Changes not staged for commit:
+        modified:   about.html
+        modified:   notes.txt
+
+$ git add about.html
+$ git status
+Changes to be committed:
+        modified:   about.html    &lt;-- (IN the box!)
+Changes not staged for commit:
+        modified:   notes.txt     &lt;-- (LEFT OUT of the box)
+
+$ git commit -m "Improve About page"
+[main a1b2c3d] Improve About page
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+$ git push origin main
+To https://github.com/username/my-website.git
+   9f8e7d6..a1b2c3d  main -&gt; main</code></pre>
+
+        <h3>Sample Scenario 2: Pulling &amp; Merging a GitHub Branch (Step-by-Step)</h3>
+        <p>
+          <strong>Goal:</strong> Your teammate created a branch called <code>feature-login</code> on GitHub (which adds <code>login.html</code>). You want to download it, check it out, and combine it into <code>main</code>.
+        </p>
+        <pre><code># STEP 0: Starting on main (login.html is NOT in your folder yet)
+my-website/
+├── .git/
+├── index.html
+└── style.css
+
+# STEP 1: Ask GitHub for the latest branch list (your files do NOT change yet)
+$ git fetch origin
+ * [new branch]      feature-login -&gt; origin/feature-login
+
+# STEP 2: Switch your folder to feature-login (files swap in place!)
+$ git checkout feature-login
+Switched to a new branch 'feature-login'
+
+my-website/
+├── .git/
+├── index.html
+├── style.css      &lt;-- (swapped to feature-login's version)
+└── login.html     &lt;-- (APPEARS in your folder!)
+
+# STEP 3: Go back to main, then merge feature-login into main (LOCAL ONLY)
+$ git checkout main
+$ git merge feature-login
+# Now main locally has login.html! (GitHub online does NOT have it yet)
+
+# STEP 4: Upload your updated main to GitHub (ONLINE)
+$ git push origin main
+# Done! GitHub online now has login.html on main too.</code></pre>
+
+        <h3>Sample Scenario 3: Pulling Teammate Updates (<code>git pull origin main</code>)</h3>
+        <p>
+          <strong>Goal:</strong> Your teammate added <code>contact.html</code> and pushed it to GitHub. Your local folder does not have it yet, so you pull the latest updates down.
+        </p>
+        <pre><code># BEFORE: Your local folder on main (no contact.html yet)
+my-website/
+├── .git/
+├── index.html
+└── about.html
+
+# STEP 1: Download and merge the latest changes from GitHub
+$ git pull origin main
+remote: Enumerating objects: 4, done.
+From https://github.com/username/my-website
+ * branch            main       -&gt; FETCH_HEAD
+   a1b2c3d..f7e8d9c  main       -&gt; origin/main
+Updating a1b2c3d..f7e8d9c
+Fast-forward
+ contact.html | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 contact.html
+
+# AFTER: contact.html is now in your local folder!
+my-website/
+├── .git/
+├── index.html
+├── about.html
+└── contact.html   &lt;-- (DOWNLOADED from GitHub!)</code></pre>
+
+        <div class="watchout-block beginner-only">
+          <strong>Beginner Trap:</strong> Always check staged files with <code>git status</code> before committing, especially when other work is unfinished. Also remember: <code>git commit</code> only saves locally; GitHub will not update until you run <code>git push</code>!
+        </div>
+
+        <h3>Extra Git Essentials (Offline vs. Online &amp; Branches)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Command / Indicator</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>git remote -v</code></td>
+                <td>Checks whether your local folder is connected to a GitHub URL (<code>origin</code>).</td>
+              </tr>
+              <tr>
+                <td><code>git fetch origin</code></td>
+                <td>Updates your local list of branches/commits on GitHub without changing your files.</td>
+              </tr>
+              <tr>
+                <td><code>git checkout branch-name</code></td>
+                <td>Swaps the files in your folder to match another branch (does not change your folder path).</td>
+              </tr>
+              <tr>
+                <td><code>git merge branch-name</code></td>
+                <td>Combines another local branch into your current branch (offline only—still needs <code>git push</code>).</td>
+              </tr>
+              <tr>
+                <td><code>git log --oneline</code></td>
+                <td>Lists your saved commit checkpoints and their 7-character IDs so you can jump back in time.</td>
+              </tr>
+              <tr>
+                <td><code>U</code> / <code>A</code> / <code>M</code> in editor</td>
+                <td><code>U</code> = Untracked (new file), <code>A</code> = Added (staged), <code>M</code> = Modified (edited).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="quiz-section">
+          <h3>Check Your Understanding</h3>
+          <div class="question-block" data-qid="1" data-mod="m1" data-answer="A" data-explain="A named file can be staged independently with git add profile.html, leaving the other two files out of the commit.">
+            <p class="question-prompt">1. You changed three files but want a commit containing only profile.html. Which command stages only that file?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. git add profile.html</button>
+              <button type="button" class="option-btn" data-opt="B">B. git add .</button>
+              <button type="button" class="option-btn" data-opt="C">C. git push origin main</button>
+              <button type="button" class="option-btn" data-opt="D">D. git pull origin main</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="2" data-mod="m1" data-answer="B" data-explain="A local commit only records history on your machine; it must be pushed to update the remote repository.">
+            <p class="question-prompt">2. A developer committed a page successfully, but the remote repository still shows an older version. Which step should the developer check first?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. The page title</button>
+              <button type="button" class="option-btn" data-opt="B">B. Whether the local commit was pushed</button>
+              <button type="button" class="option-btn" data-opt="C">C. Whether the CSS uses classes</button>
+              <button type="button" class="option-btn" data-opt="D">D. The computer’s screen size</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="3" data-mod="m1" data-answer="C" data-explain="git fetch origin updates your local knowledge of branches on GitHub, and git checkout switches your folder to that branch.">
+            <p class="question-prompt">3. A branch named feature-login exists on GitHub, but not locally yet. Which two commands bring it to your local machine and switch to it?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. git clone feature-login</button>
+              <button type="button" class="option-btn" data-opt="B">B. git fetch main &amp;&amp; git add .</button>
+              <button type="button" class="option-btn" data-opt="C">C. git fetch origin, then git checkout feature-login</button>
+              <button type="button" class="option-btn" data-opt="D">D. git commit -m "feature-login"</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="4" data-mod="m1" data-answer="B" data-explain="git merge only combines branches locally locally; you still need git push origin main to update GitHub online.">
+            <p class="question-prompt">4. You ran git merge feature-login while on main. Does GitHub online automatically show the merged code?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Yes, because git clone auto-syncs everything</button>
+              <button type="button" class="option-btn" data-opt="B">B. No, git merge is local; you must run git push origin main</button>
+              <button type="button" class="option-btn" data-opt="C">C. Yes, as soon as you press Ctrl + S</button>
+              <button type="button" class="option-btn" data-opt="D">D. No, you must run git init again</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="5" data-mod="m1" data-answer="A" data-explain="U stands for Untracked, meaning a brand-new file that Git has never committed before.">
+            <p class="question-prompt">5. You create a brand-new contact.html file and see the letter "U" next to it in your editor. What does "U" mean?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Untracked (new file not yet saved in Git)</button>
+              <button type="button" class="option-btn" data-opt="B">B. Uploaded to GitHub</button>
+              <button type="button" class="option-btn" data-opt="C">C. Unusable file</button>
+              <button type="button" class="option-btn" data-opt="D">D. Updated on main</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="6" data-mod="m1" data-answer="D" data-explain="git log --oneline lists your commit checkpoints and their short IDs so you can check out an older version.">
+            <p class="question-prompt">6. Which command lists your past commit checkpoints with their short IDs so you can jump back to an older version?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. git status</button>
+              <button type="button" class="option-btn" data-opt="B">B. git remote -v</button>
+              <button type="button" class="option-btn" data-opt="C">C. git add .</button>
+              <button type="button" class="option-btn" data-opt="D">D. git log --oneline</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 2 -->
+      <article id="m2" class="module">
+        <h2>2. Web Basics</h2>
+        <p>
+          The <strong>Internet</strong> is the global network of interconnected networks.
+          The <strong>Web</strong> is a service that uses the internet to deliver linked documents and applications.
+          A <strong>browser</strong> is a client that requests resources from web servers.
+        </p>
+
+        <div class="analogy-block beginner-only">
+          <strong>Zero-Knowledge Analogy:</strong> Think of the <strong>Internet</strong> as the highway system and the <strong>Web</strong> as the food delivery trucks driving on it. Your <strong>Browser</strong> (you) orders a meal using a URL address, and the <strong>Web Server</strong> (the kitchen) sends back HTML (structure), CSS (look), and JavaScript (behavior).
+        </div>
+
+        <h3>Client-Server Communication Flow</h3>
+        <div class="flow-strip">
+          <div class="flow-step">
+            <strong>1. Browser requests</strong>
+            <span>Uses the URL to send an HTTP or HTTPS request.</span>
+          </div>
+          <div class="flow-step">
+            <strong>2. Server processes</strong>
+            <span>Finds the file or runs backend logic and picks a status code.</span>
+          </div>
+          <div class="flow-step">
+            <strong>3. Browser receives</strong>
+            <span>Gets back HTML, CSS, and JavaScript files.</span>
+          </div>
+          <div class="flow-step">
+            <strong>4. Page renders</strong>
+            <span>Draws HTML/CSS on screen; JavaScript adds behavior.</span>
+          </div>
+        </div>
+
+        <h3>URL (Uniform Resource Locator) Anatomy</h3>
+        <div class="url-anatomy">
+          <div class="url-part">https<small>Scheme (protocol)</small></div>
+          <span>://</span>
+          <div class="url-part">portal.example.edu<small>Hostname (server domain)</small></div>
+          <div class="url-part">/classes/schedule<small>Path (requested route)</small></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Part</th>
+                <th>Example</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Scheme</td>
+                <td><code>https</code></td>
+                <td>Communication protocol</td>
+              </tr>
+              <tr>
+                <td>Hostname</td>
+                <td><code>portal.example.edu</code></td>
+                <td>Server address or domain</td>
+              </tr>
+              <tr>
+                <td>Path</td>
+                <td><code>/classes/schedule</code></td>
+                <td>Requested resource or route</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>HTTP vs HTTPS (Why the "S" Matters)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocol</th>
+                <th>Analogy</th>
+                <th>What happens to your data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>HTTP</code> (HyperText Transfer Protocol)</td>
+                <td>Postcard</td>
+                <td>Sent as plain text—anyone on the network can read it.</td>
+              </tr>
+              <tr>
+                <td><code>HTTPS</code> (HyperText Transfer Protocol Secure)</td>
+                <td>Locked box</td>
+                <td>Encrypted with TLS/SSL (Transport Layer Security / Secure Sockets Layer)—only your browser and the server can read it.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>HTTP Response Codes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Meaning</th>
+                <th class="beginner-only">In plain English</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>200 OK</code></td>
+                <td>Successful request</td>
+                <td class="beginner-only">"Here is your page!"</td>
+              </tr>
+              <tr>
+                <td><code>404 Not Found</code></td>
+                <td>Requested resource was not found</td>
+                <td class="beginner-only">"The server answered, but that page does not exist."</td>
+              </tr>
+              <tr>
+                <td><code>403 Forbidden</code></td>
+                <td>Access is refused</td>
+                <td class="beginner-only">"You are not allowed to open this."</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Access Models</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Access model</th>
+                <th>Who can enter?</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Public internet service</td>
+                <td class="beginner-only">Anyone on the internet</td>
+                <td>A public university admissions website.</td>
+              </tr>
+              <tr>
+                <td>Intranet</td>
+                <td class="beginner-only">Internal employees only</td>
+                <td>An internal employee attendance portal.</td>
+              </tr>
+              <tr>
+                <td>Extranet</td>
+                <td class="beginner-only">Company + authorized external partners</td>
+                <td>A restricted supplier or external partner portal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="quiz-section">
+          <h3>Check Your Understanding</h3>
+          <div class="question-block" data-qid="7" data-mod="m2" data-answer="C" data-explain="An extranet extends restricted organizational access to authorized outsiders such as external suppliers.">
+            <p class="question-prompt">7. An organization gives its external suppliers access to a private delivery-tracking portal. Which access model best fits?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Intranet only</button>
+              <button type="button" class="option-btn" data-opt="B">B. Public file server</button>
+              <button type="button" class="option-btn" data-opt="C">C. Extranet</button>
+              <button type="button" class="option-btn" data-opt="D">D. Web browser</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="8" data-mod="m2" data-answer="D" data-explain="404 indicates the server was reached and responded, but the requested resource could not be found.">
+            <p class="question-prompt">8. A browser receives a 404 response for a missing help page. What can you conclude?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. No server responded</button>
+              <button type="button" class="option-btn" data-opt="B">B. The page was rendered successfully</button>
+              <button type="button" class="option-btn" data-opt="C">C. The CSS file is always missing</button>
+              <button type="button" class="option-btn" data-opt="D">D. The responding server could not find that requested resource</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="9" data-mod="m2" data-answer="C" data-explain="403 Forbidden means the server understood the request but refuses to grant access.">
+            <p class="question-prompt">9. Which HTTP status code means the server understood your request, but access is refused?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. 200 OK</button>
+              <button type="button" class="option-btn" data-opt="B">B. 404 Not Found</button>
+              <button type="button" class="option-btn" data-opt="C">C. 403 Forbidden</button>
+              <button type="button" class="option-btn" data-opt="D">D. 100 Continue</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="10" data-mod="m2" data-answer="B" data-explain="HTTPS encrypts data with TLS/SSL (like a locked box), whereas HTTP sends plain text (like a postcard).">
+            <p class="question-prompt">10. Why is HTTPS safer than HTTP for sending passwords?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. HTTP only works on mobile phones</button>
+              <button type="button" class="option-btn" data-opt="B">B. HTTPS encrypts data with TLS/SSL so outsiders cannot read it</button>
+              <button type="button" class="option-btn" data-opt="C">C. HTTPS skips the web server</button>
+              <button type="button" class="option-btn" data-opt="D">D. HTTP automatically deletes passwords</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="11" data-mod="m2" data-answer="A" data-explain="In https://portal.example.edu/classes/schedule, portal.example.edu is the hostname (server address or domain).">
+            <p class="question-prompt">11. In the URL https://portal.example.edu/classes/schedule, what is portal.example.edu?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Hostname</button>
+              <button type="button" class="option-btn" data-opt="B">B. Scheme</button>
+              <button type="button" class="option-btn" data-opt="C">C. Path</button>
+              <button type="button" class="option-btn" data-opt="D">D. Fragment</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="12" data-mod="m2" data-answer="D" data-explain="200 OK means the HTTP request succeeded and the server returned the requested resource.">
+            <p class="question-prompt">12. A browser loads a webpage normally with no errors. Which HTTP status code did the server return?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. 404 Not Found</button>
+              <button type="button" class="option-btn" data-opt="B">B. 403 Forbidden</button>
+              <button type="button" class="option-btn" data-opt="C">C. 500 Error</button>
+              <button type="button" class="option-btn" data-opt="D">D. 200 OK</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="13" data-mod="m2" data-answer="B" data-explain="The Internet is the global network of networks, while the Web is the service that delivers linked documents over it.">
+            <p class="question-prompt">13. Which statement correctly describes the difference between the Internet and the Web?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. They are the exact same thing</button>
+              <button type="button" class="option-btn" data-opt="B">B. The Internet is the global network; the Web is a service running on it</button>
+              <button type="button" class="option-btn" data-opt="C">C. The Web is hardware; the Internet is an HTML file</button>
+              <button type="button" class="option-btn" data-opt="D">D. The Web works without servers</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="14" data-mod="m2" data-answer="A" data-explain="An intranet is a private internal network restricted to employees inside an organization.">
+            <p class="question-prompt">14. A company builds an internal employee attendance portal that outsiders cannot access. Which access model is this?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Intranet</button>
+              <button type="button" class="option-btn" data-opt="B">B. Extranet</button>
+              <button type="button" class="option-btn" data-opt="C">C. Public internet service</button>
+              <button type="button" class="option-btn" data-opt="D">D. Localhost</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3 -->
+      <article id="m3" class="module">
+        <h2>3. Introduction to HTML — Page Structure</h2>
+        <p>
+          <strong>HTML</strong> (HyperText Markup Language) describes a webpage’s structure and content.
+          Elements represent headings, text, images, links, lists, tables, and sections.
+          <strong>Attributes</strong> provide extra details inside an opening tag (like <code>href="..."</code> or <code>lang="en"</code>).
+        </p>
+
+        <div class="analogy-block beginner-only">
+          <strong>Zero-Knowledge Analogy:</strong> HTML is the <strong>skeleton</strong> of a house. Notice how <code>&lt;head&gt;</code> holds hidden settings (like the browser tab title), while <code>&lt;body&gt;</code> holds everything the visitor actually sees on the screen.
+        </div>
+
+        <h3>Anatomy of an HTML Element</h3>
+        <div class="flow-strip beginner-only">
+          <div class="flow-step">
+            <strong>1. Opening Tag</strong>
+            <span><code>&lt;a ...&gt;</code> starts the element.</span>
+          </div>
+          <div class="flow-step">
+            <strong>2. Attribute</strong>
+            <span><code>href="help.html#faq"</code> gives extra info.</span>
+          </div>
+          <div class="flow-step">
+            <strong>3. Content</strong>
+            <span><code>FAQ</code> is what the user sees.</span>
+          </div>
+          <div class="flow-step">
+            <strong>4. Closing Tag</strong>
+            <span><code>&lt;/a&gt;</code> ends the element.</span>
+          </div>
+        </div>
+
+        <h3>Basic HTML Document Skeleton</h3>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Study Hub&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Study Hub&lt;/h1&gt;
+  &lt;p&gt;Welcome to our website.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>Common Elements</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Element</th>
+                <th>Use</th>
+                <th class="beginner-only">Beginner tip</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;p&gt;</code></td>
+                <td>Heading hierarchy and paragraphs</td>
+                <td class="beginner-only"><code>&lt;h1&gt;</code> is main title; <code>&lt;h6&gt;</code> is smallest.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;hr&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;pre&gt;</code></td>
+                <td>Thematic break, line break, preformatted text</td>
+                <td class="beginner-only"><code>&lt;hr&gt;</code> draws a horizontal divider line; <code>&lt;pre&gt;</code> keeps spaces.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;a href="..."&gt;</code></td>
+                <td>Link to a resource or section</td>
+                <td class="beginner-only"><code>href</code> stands for Hypertext Reference (destination).</td>
+              </tr>
+              <tr>
+                <td><code>&lt;img src="..." alt="..."&gt;</code></td>
+                <td>Image and alternative text</td>
+                <td class="beginner-only"><code>alt</code> shows if image fails and helps screen readers.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;ol&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code></td>
+                <td>Ordered and unordered lists and items</td>
+                <td class="beginner-only"><code>&lt;ol&gt;</code> = numbered (1, 2, 3); <code>&lt;ul&gt;</code> = bullet points.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td>
+                <td>Description list, term, and description</td>
+                <td class="beginner-only">Like a dictionary: <code>&lt;dt&gt;</code> is the word, <code>&lt;dd&gt;</code> is the definition.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td>
+                <td>Table, row, header cell, data cell</td>
+                <td class="beginner-only">Every row is a <code>&lt;tr&gt;</code> containing <code>&lt;th&gt;</code> or <code>&lt;td&gt;</code> cells.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;div&gt;</code>, <code>&lt;span&gt;</code></td>
+                <td>Generic block and inline containers</td>
+                <td class="beginner-only"><code>&lt;div&gt;</code> stacks vertically; <code>&lt;span&gt;</code> sits inline in text.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Fragment Links &amp; Image Maps</h3>
+        <p>
+          A <strong>fragment link</strong> such as <code>&lt;a href="help.html#faq"&gt;FAQ&lt;/a&gt;</code> (Frequently Asked Questions) jumps straight to the element with <code>id="faq"</code> on <code>help.html</code>.
+          (Also note: <code>UTF-8</code> stands for <em>Unicode Transformation Format - 8-bit</em>, the standard character encoding for web text.)
+        </p>
+        <p>
+          An <strong>image map</strong> connects <code>usemap="#campus"</code> on an <code>&lt;img&gt;</code> to <code>&lt;map name="campus"&gt;</code>. Each <code>&lt;area&gt;</code> defines a clickable region, such as a rectangle with coordinates and a link.
+        </p>
+
+        <div class="quiz-section">
+          <h3>Check Your Understanding</h3>
+          <div class="question-block" data-qid="15" data-mod="m3" data-answer="B" data-explain="Inside a <dl> description list, <dt> defines the term and <dd> provides its description.">
+            <p class="question-prompt">15. Which element pair best represents a term and its description inside a description list?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. &lt;li&gt; and &lt;ol&gt;</button>
+              <button type="button" class="option-btn" data-opt="B">B. &lt;dt&gt; and &lt;dd&gt;</button>
+              <button type="button" class="option-btn" data-opt="C">C. &lt;th&gt; and &lt;td&gt;</button>
+              <button type="button" class="option-btn" data-opt="D">D. &lt;h1&gt; and &lt;hr&gt;</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="16" data-mod="m3" data-answer="A" data-explain="The #fragment in href must match the destination element's exact id value.">
+            <p class="question-prompt">16. A link uses href="guide.html#start", but guide.html has id="intro". What should you fix?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Change the fragment to #intro</button>
+              <button type="button" class="option-btn" data-opt="B">B. Remove the href attribute</button>
+              <button type="button" class="option-btn" data-opt="C">C. Change the heading to a table</button>
+              <button type="button" class="option-btn" data-opt="D">D. Replace the link with an image</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="17" data-mod="m3" data-answer="B" data-explain="usemap='#campus' on an <img> connects to <map name='campus'>, and <area> defines each clickable region.">
+            <p class="question-prompt">17. In an HTML image map, which element defines each clickable region inside &lt;map&gt;?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. &lt;span&gt;</button>
+              <button type="button" class="option-btn" data-opt="B">B. &lt;area&gt;</button>
+              <button type="button" class="option-btn" data-opt="C">C. &lt;section&gt;</button>
+              <button type="button" class="option-btn" data-opt="D">D. &lt;dd&gt;</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="18" data-mod="m3" data-answer="C" data-explain="The alt attribute provides alternative text if the image fails to load and for screen readers.">
+            <p class="question-prompt">18. Which &lt;img&gt; attribute provides fallback text when an image cannot load or for screen readers?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. src</button>
+              <button type="button" class="option-btn" data-opt="B">B. href</button>
+              <button type="button" class="option-btn" data-opt="C">C. alt</button>
+              <button type="button" class="option-btn" data-opt="D">D. usemap</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="19" data-mod="m3" data-answer="B" data-explain="&lt;ol&gt; creates a numbered (ordered) list, whereas &lt;ul&gt; creates a bulleted (unordered) list.">
+            <p class="question-prompt">19. Which HTML element creates a numbered list (1, 2, 3)?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. &lt;ul&gt;</button>
+              <button type="button" class="option-btn" data-opt="B">B. &lt;ol&gt;</button>
+              <button type="button" class="option-btn" data-opt="C">C. &lt;dl&gt;</button>
+              <button type="button" class="option-btn" data-opt="D">D. &lt;li&gt;</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 4 -->
+      <article id="m4" class="module">
+        <h2>4. Introduction to HTML — Semantic HTML and Forms</h2>
+        <p>
+          <strong>Semantic elements</strong> describe a section’s meaning:
+          <code>&lt;header&gt;</code> for introductory content,
+          <code>&lt;nav&gt;</code> for major navigation links,
+          <code>&lt;main&gt;</code> for primary page content,
+          <code>&lt;article&gt;</code> for independently meaningful content,
+          <code>&lt;section&gt;</code> for a thematic grouping,
+          <code>&lt;aside&gt;</code> for related supplementary content, and
+          <code>&lt;footer&gt;</code> for closing information.
+        </p>
+
+        <div class="analogy-block beginner-only">
+          <strong>Zero-Knowledge Analogy:</strong> Using semantic tags instead of plain <code>&lt;div&gt;</code> tags is like writing "Kitchen" and "Books" on moving boxes instead of writing "Stuff" on every box. Screen readers and search engines immediately understand your page!
+        </div>
+
+        <h3>Form Elements and Attributes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Element / attribute</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;form action="..." method="..."&gt;</code></td>
+                <td>Destination URL and HTTP method for submission.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;label for="..."&gt;</code> + matching <code>id</code></td>
+                <td>Connect a visible label to its input (clicking the label focuses the input).</td>
+              </tr>
+              <tr>
+                <td><code>name</code> and <code>value</code></td>
+                <td>Field key and submitted value sent to the server.</td>
+              </tr>
+              <tr>
+                <td><code>type="email"</code>, <code>required</code></td>
+                <td>Email-format and nonempty-field browser checks.</td>
+              </tr>
+              <tr>
+                <td><code>radio</code>, <code>checkbox</code></td>
+                <td>One selection within a named radio group, or multiple independent checkbox selections.</td>
+              </tr>
+              <tr>
+                <td><code>select</code>, <code>option</code>, <code>textarea</code></td>
+                <td>Dropdown choices and multiline text.</td>
+              </tr>
+              <tr>
+                <td><code>button type="submit"</code></td>
+                <td>Submit a form; <code>type="button"</code> has no default submit action.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Worked Example — Workshop Sign-Up</h3>
+        <pre><code>&lt;form action="/register" method="post"&gt;
+  &lt;label for="participant"&gt;Full name&lt;/label&gt;
+  &lt;input id="participant" name="full_name" required&gt;
+  &lt;button type="submit"&gt;Sign up&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+        <h3>GET vs POST (Sending Form Data)</h3>
+        <div class="table-wrap beginner-only">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Where data goes</th>
+                <th>Best used for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>GET</code></td>
+                <td>Visible in the URL query string (<code>?q=shoes</code>)</td>
+                <td>Search bars and filters</td>
+              </tr>
+              <tr>
+                <td><code>POST</code></td>
+                <td>Hidden inside the HTTP request body</td>
+                <td>Sign-ups, logins, and sensitive data</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="watchout-block beginner-only">
+          <strong>Key Rules to Remember:</strong> <code>GET</code> puts form data in the URL query string (good for searches), while <code>POST</code> sends data in the request body (better for sign-ups/passwords). Even with HTML <code>required</code> checks, <strong>the server must still validate input</strong>. For radio button groups, give all choices the <strong>same <code>name</code></strong> and <strong>distinct <code>value</code>s</strong>.
+        </div>
+
+        <div class="quiz-section">
+          <h3>Check Your Understanding</h3>
+          <div class="question-block" data-qid="20" data-mod="m4" data-answer="B" data-explain="The label's for attribute must match the input's id attribute (phone).">
+            <p class="question-prompt">20. An input has id="phone" and a label has for="mobile". What correction connects the label with the field?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Remove the label</button>
+              <button type="button" class="option-btn" data-opt="B">B. Use for="phone"</button>
+              <button type="button" class="option-btn" data-opt="C">C. Change its name to mobile</button>
+              <button type="button" class="option-btn" data-opt="D">D. Use a submit button</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="21" data-mod="m4" data-answer="B" data-explain="An <aside> marks supplementary content related to the main content, such as a sidebar of tips.">
+            <p class="question-prompt">21. A recipe page includes a sidebar with related cooking tips. Which element best marks the supplementary content?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. &lt;footer&gt;</button>
+              <button type="button" class="option-btn" data-opt="B">B. &lt;aside&gt;</button>
+              <button type="button" class="option-btn" data-opt="C">C. &lt;article&gt;</button>
+              <button type="button" class="option-btn" data-opt="D">D. &lt;nav&gt;</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="22" data-mod="m4" data-answer="A" data-explain="POST sends form data in the request body instead of placing it in the URL query string.">
+            <p class="question-prompt">22. Which form HTTP method sends submitted data inside the request body rather than in the URL query string?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. POST</button>
+              <button type="button" class="option-btn" data-opt="B">B. GET</button>
+              <button type="button" class="option-btn" data-opt="C">C. HEAD</button>
+              <button type="button" class="option-btn" data-opt="D">D. SRC</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="23" data-mod="m4" data-answer="D" data-explain="For radio groups, all buttons must share the same name and have distinct values so only one can be selected.">
+            <p class="question-prompt">23. To group radio buttons so a user can pick only ONE option, what must all radio inputs share?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. The same id</button>
+              <button type="button" class="option-btn" data-opt="B">B. The same value</button>
+              <button type="button" class="option-btn" data-opt="C">C. The same placeholder</button>
+              <button type="button" class="option-btn" data-opt="D">D. The same name</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="24" data-mod="m4" data-answer="C" data-explain="type=&quot;button&quot; has no default submit action; type=&quot;submit&quot; submits the form.">
+            <p class="question-prompt">24. Which button type submits a form when clicked?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. type="button"</button>
+              <button type="button" class="option-btn" data-opt="B">B. type="reset"</button>
+              <button type="button" class="option-btn" data-opt="C">C. type="submit"</button>
+              <button type="button" class="option-btn" data-opt="D">D. type="text"</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 5 -->
+      <article id="m5" class="module">
+        <h2>5. Introduction to CSS — Syntax, Selectors and Styling</h2>
+        <p>
+          <strong>CSS</strong> (Cascading Style Sheets) controls the visual presentation of HTML.
+          A rule contains a <strong>selector</strong>, a <strong>declaration block</strong> (<code>{ ... }</code>), <strong>properties</strong>, and their <strong>values</strong>.
+        </p>
+
+        <div class="flow-strip beginner-only">
+          <div class="flow-step">
+            <strong>1. Selector</strong>
+            <span><code>.card</code> — <em>who</em> to style.</span>
+          </div>
+          <div class="flow-step">
+            <strong>2. Property</strong>
+            <span><code>color</code> — <em>what</em> to change.</span>
+          </div>
+          <div class="flow-step">
+            <strong>3. Value</strong>
+            <span><code>#24344a</code> — <em>how</em> it looks.</span>
+          </div>
+          <div class="flow-step">
+            <strong>4. Declaration Block</strong>
+            <span><code>{ ... }</code> wraps all rules.</span>
+          </div>
+        </div>
+
+        <pre><code>.card {
+  color: #24344a;
+  background-color: #f2f2f2;
+  font-size: 16px;
+}</code></pre>
+        <p>
+          Here, <code>.card</code> selects elements with <code>class="card"</code>. <code>color</code> is a property and <code>#24344a</code> is its value.
+        </p>
+
+        <h3>Ways to Apply CSS</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Example</th>
+                <th class="beginner-only">When to use it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inline</td>
+                <td><code>&lt;p style="color: green;"&gt;Text&lt;/p&gt;</code></td>
+                <td class="beginner-only">Hard to maintain if repeated on many elements.</td>
+              </tr>
+              <tr>
+                <td>Internal</td>
+                <td>CSS rules inside a <code>&lt;style&gt;</code> element in the HTML head.</td>
+                <td class="beginner-only">Only styles one single HTML page.</td>
+              </tr>
+              <tr>
+                <td>External</td>
+                <td><code>&lt;link rel="stylesheet" href="theme.css"&gt;</code></td>
+                <td class="beginner-only">Best! One file styles all pages consistently.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Selector Patterns</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Selector</th>
+                <th>Matches</th>
+                <th class="beginner-only">Pay attention to symbols!</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>p</code></td>
+                <td>Every paragraph.</td>
+                <td class="beginner-only">No dot, no hash = HTML tag name.</td>
+              </tr>
+              <tr>
+                <td><code>.card</code></td>
+                <td>Elements with <code>class="card"</code>.</td>
+                <td class="beginner-only">Dot (<code>.</code>) = reusable class.</td>
+              </tr>
+              <tr>
+                <td><code>#banner</code></td>
+                <td>The element with <code>id="banner"</code>.</td>
+                <td class="beginner-only">Hash (<code>#</code>) = unique ID (Identifier).</td>
+              </tr>
+              <tr>
+                <td><code>p.card</code></td>
+                <td>Paragraphs that have the <code>card</code> class.</td>
+                <td class="beginner-only">No space = both conditions on the same element.</td>
+              </tr>
+              <tr>
+                <td><code>.card p</code></td>
+                <td>Paragraphs inside an element with the <code>card</code> class.</td>
+                <td class="beginner-only">Space = descendant ("inside of").</td>
+              </tr>
+              <tr>
+                <td><code>h2, p</code></td>
+                <td>All <code>h2</code> elements and all paragraphs.</td>
+                <td class="beginner-only">Comma = group ("this AND also that").</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          When styling recurring components, <strong>reusable classes</strong> help avoid repeating the same declaration. Use <strong>IDs (Identifiers)</strong> only for unique element identities.
+        </p>
+
+        <div class="quiz-section">
+          <h3>Check Your Understanding</h3>
+          <div class="question-block" data-qid="25" data-mod="m5" data-answer="D" data-explain="A space between .events and h2 indicates a descendant relationship (h2 elements inside class='events').">
+            <p class="question-prompt">25. Only headings inside &lt;section class="events"&gt; should receive a new color. Which selector targets h2 headings within that section?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. h2.events</button>
+              <button type="button" class="option-btn" data-opt="B">B. #events h2</button>
+              <button type="button" class="option-btn" data-opt="C">C. h2, .events</button>
+              <button type="button" class="option-btn" data-opt="D">D. .events h2</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="26" data-mod="m5" data-answer="A" data-explain="A shared external CSS file and a reusable class keep the design in one maintainable place.">
+            <p class="question-prompt">26. The same card design appears on four pages. Which approach makes future shared design changes easiest?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Use one shared external CSS file and a reusable class</button>
+              <button type="button" class="option-btn" data-opt="B">B. Repeat inline styles on every card</button>
+              <button type="button" class="option-btn" data-opt="C">C. Assign a duplicate ID to every card</button>
+              <button type="button" class="option-btn" data-opt="D">D. Copy every rule separately into each page</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="27" data-mod="m5" data-answer="C" data-explain="A comma separates multiple selectors (h2, p) so the rule applies to both.">
+            <p class="question-prompt">27. Which CSS selector targets both all &lt;h2&gt; elements and all &lt;p&gt; elements?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. h2 p</button>
+              <button type="button" class="option-btn" data-opt="B">B. h2.p</button>
+              <button type="button" class="option-btn" data-opt="C">C. h2, p</button>
+              <button type="button" class="option-btn" data-opt="D">D. #h2 #p</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="28" data-mod="m5" data-answer="B" data-explain="A dot (.) selects a class, and a hash (#) selects an ID.">
+            <p class="question-prompt">28. In CSS, which symbol is used to select an element by its unique ID?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. . (dot)</button>
+              <button type="button" class="option-btn" data-opt="B">B. # (hash)</button>
+              <button type="button" class="option-btn" data-opt="C">C. , (comma)</button>
+              <button type="button" class="option-btn" data-opt="D">D. * (star)</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="29" data-mod="m5" data-answer="A" data-explain="p.card (no space) selects &lt;p&gt; elements that also have class=&quot;card&quot;.">
+            <p class="question-prompt">29. Which selector matches ONLY &lt;p&gt; elements that have class="card"?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. p.card</button>
+              <button type="button" class="option-btn" data-opt="B">B. .card p</button>
+              <button type="button" class="option-btn" data-opt="C">C. p, .card</button>
+              <button type="button" class="option-btn" data-opt="D">D. #card p</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 6 -->
+      <article id="m6" class="module">
+        <h2>6. Introduction to CSS — Cascade and Box Model</h2>
+
+        <h3>Specificity and Source Order</h3>
+        <div class="flow-strip beginner-only">
+          <div class="flow-step">
+            <strong>1st: ID (#event)</strong>
+            <span>Highest priority. Beats classes and tags.</span>
+          </div>
+          <div class="flow-step">
+            <strong>2nd: Class (.highlight)</strong>
+            <span>Medium priority. Beats plain HTML tags.</span>
+          </div>
+          <div class="flow-step">
+            <strong>3rd: Element (h2)</strong>
+            <span>Lowest priority. General tag styling.</span>
+          </div>
+          <div class="flow-step">
+            <strong>Tie-Breaker</strong>
+            <span>Equal specificity? The rule written <strong>later</strong> wins!</span>
+          </div>
+        </div>
+        <p>
+          When author CSS rules have the same importance and cascade context:
+          <strong>ID selectors</strong> beat <strong>class selectors</strong>, and <strong>class selectors</strong> beat <strong>element selectors</strong>.
+          For equal specificity, the rule appearing <strong>later</strong> in the stylesheet wins.
+        </p>
+
+        <pre><code>&lt;h2 id="event" class="highlight"&gt;Workshop&lt;/h2&gt;
+
+#event { color: navy; }
+.highlight { color: orange; }</code></pre>
+        <p>
+          The heading appears <strong>navy</strong> because the ID rule (<code>#event</code>) has greater specificity than the class rule (<code>.highlight</code>).
+          If two class rules with equal specificity both match and set the same property, the later rule wins.
+        </p>
+
+        <h3>The Box Model</h3>
+        <p>
+          Every box has <strong>content</strong>, <strong>padding</strong> (inside the border), <strong>border</strong>, and <strong>margin</strong> (outside the border).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>width: 120px</code></td>
+                <td>Declared width.</td>
+              </tr>
+              <tr>
+                <td><code>padding: 8px</code></td>
+                <td>Adds 8px around the content, on each side.</td>
+              </tr>
+              <tr>
+                <td><code>border: 3px solid black</code></td>
+                <td>Adds a border of 3px on each side.</td>
+              </tr>
+              <tr>
+                <td><code>margin: 10px</code></td>
+                <td>Adds outside spacing (not included in border-to-border width).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          With <code>box-sizing: content-box</code>, border-to-border width = <code>content width + left/right padding + left/right border</code> (example: <code>120 + 16 + 6 = 142px</code>).
+          With <code>box-sizing: border-box</code>, the declared width already includes padding and border, so the box occupies <code>120px</code> from border to border.
+        </p>
+
+        <!-- Interactive Box Model Calculator -->
+        <div class="playground" aria-label="Interactive box model calculator">
+          <div class="playground-controls">
+            <label>
+              box-sizing:
+              <select id="bmSizing">
+                <option value="content-box" selected>content-box</option>
+                <option value="border-box">border-box</option>
+              </select>
+            </label>
+            <label>
+              width (px):
+              <input type="number" id="bmWidth" value="180" min="60" max="400" />
+            </label>
+            <label>
+              padding each side (px):
+              <input type="number" id="bmPadding" value="12" min="0" max="60" />
+            </label>
+            <label>
+              border each side (px):
+              <input type="number" id="bmBorder" value="1" min="0" max="20" />
+            </label>
+          </div>
+          <div class="box-visual-wrap">
+            <div class="box-diagram">
+              Margin (outside)
+              <div class="box-border-layer">
+                <div class="box-content-layer" id="bmLabel">Content: 180px</div>
+              </div>
+            </div>
+            <div class="box-math" id="bmOutput"></div>
+          </div>
+        </div>
+
+        <div class="quiz-section">
+          <h3>Check Your Understanding</h3>
+          <div class="question-block" data-qid="30" data-mod="m6" data-answer="C" data-explain="With content-box, add left and right sides: 180 + 12 + 12 + 1 + 1 = 206px.">
+            <p class="question-prompt">30. A box has a declared width of 180px, padding of 12px on every side, and a border of 1px on every side. Using content-box, what is its border-to-border width?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. 192px</button>
+              <button type="button" class="option-btn" data-opt="B">B. 204px</button>
+              <button type="button" class="option-btn" data-opt="C">C. 206px</button>
+              <button type="button" class="option-btn" data-opt="D">D. 180px</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="31" data-mod="m6" data-answer="B" data-explain="Both .info and .urgent are class selectors (equal specificity), so the later .urgent rule wins.">
+            <p class="question-prompt">31. An element has classes info urgent. In the same stylesheet, .info { color: blue; } comes before .urgent { color: red; }. What color is displayed?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Blue</button>
+              <button type="button" class="option-btn" data-opt="B">B. Red</button>
+              <button type="button" class="option-btn" data-opt="C">C. Both colors</button>
+              <button type="button" class="option-btn" data-opt="D">D. The browser’s default color</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="32" data-mod="m6" data-answer="D" data-explain="With border-box, the declared width (180px) already includes padding and border, so border-to-border width stays 180px.">
+            <p class="question-prompt">32. A box has width: 180px, padding: 12px, border: 1px, and box-sizing: border-box. What is its border-to-border width?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. 206px</button>
+              <button type="button" class="option-btn" data-opt="B">B. 204px</button>
+              <button type="button" class="option-btn" data-opt="C">C. 192px</button>
+              <button type="button" class="option-btn" data-opt="D">D. 180px</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="33" data-mod="m6" data-answer="A" data-explain="An ID selector (#event) has higher specificity than a class selector (.highlight), so navy wins.">
+            <p class="question-prompt">33. An &lt;h2 id="event" class="highlight"&gt; has #event { color: navy; } and .highlight { color: orange; }. Which color wins?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Navy</button>
+              <button type="button" class="option-btn" data-opt="B">B. Orange</button>
+              <button type="button" class="option-btn" data-opt="C">C. Both colors</button>
+              <button type="button" class="option-btn" data-opt="D">D. Black</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="34" data-mod="m6" data-answer="C" data-explain="Margin is the empty space outside the border; padding is inside the border.">
+            <p class="question-prompt">34. In the CSS Box Model, which layer creates empty space OUTSIDE the border?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Padding</button>
+              <button type="button" class="option-btn" data-opt="B">B. Content</button>
+              <button type="button" class="option-btn" data-opt="C">C. Margin</button>
+              <button type="button" class="option-btn" data-opt="D">D. Width</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 7 -->
+      <article id="m7" class="module">
+        <h2>7. Introduction to JavaScript — Variables and Operators</h2>
+        <p>
+          <strong>JavaScript</strong> adds behavior and logic to webpages. It can calculate values, validate conditions, and execute functions.
+          The <code>console.log()</code> function prints values so you can inspect them while testing code.
+        </p>
+
+        <h3>Variable Declarations</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variable declaration</th>
+                <th>Typical use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>let count = 0;</code></td>
+                <td>A value that may be reassigned later.</td>
+              </tr>
+              <tr>
+                <td><code>const limit = 10;</code></td>
+                <td>A binding that cannot be reassigned.</td>
+              </tr>
+              <tr>
+                <td><code>var oldCount = 0;</code></td>
+                <td>Older declaration syntax with different scope rules.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Data Types and Operators</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Example</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>42</code>, <code>3.5</code></td>
+                <td>Numbers</td>
+              </tr>
+              <tr>
+                <td><code>"42"</code>, <code>"Hello"</code></td>
+                <td>Strings (text inside quotes)</td>
+              </tr>
+              <tr>
+                <td><code>true</code>, <code>false</code></td>
+                <td>Booleans</td>
+              </tr>
+              <tr>
+                <td><code>undefined</code></td>
+                <td>A value that has not been provided.</td>
+              </tr>
+              <tr>
+                <td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td>
+                <td>Arithmetic operators; <code>+</code> can concatenate strings.</td>
+              </tr>
+              <tr>
+                <td><code>=</code>, <code>===</code>, <code>!==</code></td>
+                <td>Assignment, strict equality, strict inequality.</td>
+              </tr>
+              <tr>
+                <td><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td>
+                <td>Comparison operators.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Worked Example — Numeric Conversion</h3>
+        <pre><code>let unitPrice = "25";
+console.log(unitPrice + 5);         // "255" (string concatenation!)
+console.log(Number(unitPrice) + 5); // 30    (converted to number first)
+console.log(25 === "25");           // false (number !== string)</code></pre>
+        <p>
+          When one operand is a string, <code>+</code> may concatenate text instead of adding.
+          Convert numeric strings using <code>Number()</code> when arithmetic is needed.
+          Strict equality (<code>===</code>) compares both <strong>type</strong> and <strong>value</strong> without automatic conversion.
+        </p>
+
+        <div class="watchout-block beginner-only">
+          <strong>Beginner Trap:</strong> <code>"25" + 5</code> gives <code>"255"</code> (text glued together), not <code>30</code>! Always wrap numeric text in <code>Number("25")</code> before doing math, and use <code>===</code> instead of <code>==</code> so <code>10 === "10"</code> safely returns <code>false</code>.
+        </div>
+
+        <div class="quiz-section">
+          <h3>Check Your Understanding</h3>
+          <div class="question-block" data-qid="35" data-mod="m7" data-answer="D" data-explain='Number("12") turns "12" into the numeric value 12, so 12 + 8 = 20 (a number, not a string).'>
+            <p class="question-prompt">35. What is the value of Number("12") + 8?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. "128"</button>
+              <button type="button" class="option-btn" data-opt="B">B. 128</button>
+              <button type="button" class="option-btn" data-opt="C">C. "20"</button>
+              <button type="button" class="option-btn" data-opt="D">D. 20</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="36" data-mod="m7" data-answer="B" data-explain='10 is a number and "10" is a string. Strict equality (===) returns false when types differ.'>
+            <p class="question-prompt">36. What is the value of 10 === "10"?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. true</button>
+              <button type="button" class="option-btn" data-opt="B">B. false</button>
+              <button type="button" class="option-btn" data-opt="C">C. 10</button>
+              <button type="button" class="option-btn" data-opt="D">D. undefined</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="37" data-mod="m7" data-answer="C" data-explain='Because "25" is a string, + concatenates them into "255" instead of adding numbers.'>
+            <p class="question-prompt">37. What is the output of console.log("25" + 5) in JavaScript?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. 30</button>
+              <button type="button" class="option-btn" data-opt="B">B. "30"</button>
+              <button type="button" class="option-btn" data-opt="C">C. "255"</button>
+              <button type="button" class="option-btn" data-opt="D">D. NaN</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="38" data-mod="m7" data-answer="B" data-explain="const creates a binding that cannot be reassigned, whereas let can be reassigned.">
+            <p class="question-prompt">38. Which JavaScript keyword declares a variable that CANNOT be reassigned?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. let</button>
+              <button type="button" class="option-btn" data-opt="B">B. const</button>
+              <button type="button" class="option-btn" data-opt="C">C. var</button>
+              <button type="button" class="option-btn" data-opt="D">D. static</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="39" data-mod="m7" data-answer="D" data-explain="A variable declared without a value (or a function with no return) has the value undefined.">
+            <p class="question-prompt">39. What value does a JavaScript variable have if it has been declared but not given a value?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. 0</button>
+              <button type="button" class="option-btn" data-opt="B">B. false</button>
+              <button type="button" class="option-btn" data-opt="C">C. ""</button>
+              <button type="button" class="option-btn" data-opt="D">D. undefined</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 8 -->
+      <article id="m8" class="module">
+        <h2>8. Introduction to JavaScript — Conditions and Functions</h2>
+        <p>
+          Conditional statements execute code based on a Boolean condition:
+          <code>&amp;&amp;</code> (AND) requires both conditions to be truthy,
+          <code>||</code> (OR) requires at least one, and
+          <code>!</code> (NOT) flips a Boolean or truthy/falsy value.
+        </p>
+
+        <div class="table-wrap beginner-only">
+          <table>
+            <thead>
+              <tr>
+                <th>Operator</th>
+                <th>Name</th>
+                <th>Example</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&amp;&amp;</code></td>
+                <td>AND (both must be true)</td>
+                <td><code>true &amp;&amp; false</code></td>
+                <td><code>false</code></td>
+              </tr>
+              <tr>
+                <td><code>||</code></td>
+                <td>OR (at least one true)</td>
+                <td><code>true || false</code></td>
+                <td><code>true</code></td>
+              </tr>
+              <tr>
+                <td><code>!</code></td>
+                <td>NOT (flips the value)</td>
+                <td><code>!true</code></td>
+                <td><code>false</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code>let available = 5;
+let reserved = true;
+if (available &gt; 0 &amp;&amp; !reserved) {
+  console.log("Book now");
+} else {
+  console.log("Unavailable");
+}</code></pre>
+        <p>
+          <strong>Output:</strong> <code>Unavailable</code>. The first condition (<code>5 &gt; 0</code>) is true, but <code>!reserved</code> is false because <code>reserved</code> is true. With <code>&amp;&amp;</code>, both must be true.
+        </p>
+
+        <h3>Functions and Return Values</h3>
+        <pre><code>function area(width, height) {
+  return width * height;
+}
+let floorArea = area(6, 4);
+console.log(floorArea + 2); // 26</code></pre>
+
+        <div class="analogy-block beginner-only">
+          <strong>Zero-Knowledge Analogy:</strong> Think of a function like a vending machine. <strong>Parameters</strong> (<code>width, height</code>) are the slots you drop coins (arguments <code>6, 4</code>) into. The <code>return</code> keyword is the chute that drops the answer back to you. Using <code>console.log()</code> only prints a receipt on screen; it does <strong>not</strong> return a value, so a function with no <code>return</code> gives <code>undefined</code>!
+        </div>
+
+        <h3>5-Step Debugging Checklist</h3>
+        <ol>
+          <li>Identify the expected result and test the given input.</li>
+          <li>Trace each variable, data type, and expression.</li>
+          <li>Inspect boundary conditions such as <code>&gt;</code> versus <code>&gt;=</code>.</li>
+          <li>Check the logical operator and return statement.</li>
+          <li>Change the code and retest using typical and boundary values.</li>
+        </ol>
+
+        <div class="quiz-section">
+          <h3>Check Your Understanding</h3>
+          <div class="question-block" data-qid="40" data-mod="m8" data-answer="C" data-explain='Both requirements must hold (&&), and "fewer than three" excludes 3 (< 3).'>
+            <p class="question-prompt">40. A library allows a reservation if a borrower is registered and has fewer than three active loans. Which condition implements this requirement?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. registered || loans &lt; 3</button>
+              <button type="button" class="option-btn" data-opt="B">B. registered &amp;&amp; loans &lt;= 3</button>
+              <button type="button" class="option-btn" data-opt="C">C. registered &amp;&amp; loans &lt; 3</button>
+              <button type="button" class="option-btn" data-opt="D">D. !registered &amp;&amp; loans &lt; 3</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="41" data-mod="m8" data-answer="A" data-explain="A function with no explicit return statement gives undefined when its result is assigned to a variable.">
+            <p class="question-prompt">41. A function calculates price * count but contains no return statement. Why does assigning its result to a variable give undefined?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. The function must return its calculated value</button>
+              <button type="button" class="option-btn" data-opt="B">B. Functions cannot multiply numbers</button>
+              <button type="button" class="option-btn" data-opt="C">C. A variable cannot store a numeric result</button>
+              <button type="button" class="option-btn" data-opt="D">D. JavaScript does not allow parameters</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="42" data-mod="m8" data-answer="B" data-explain="With || (OR), only one side needs to be true. Since isAdmin is true, access is granted.">
+            <p class="question-prompt">42. If isAdmin is true and hasTicket is false, what does (isAdmin || hasTicket) evaluate to?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. false</button>
+              <button type="button" class="option-btn" data-opt="B">B. true</button>
+              <button type="button" class="option-btn" data-opt="C">C. undefined</button>
+              <button type="button" class="option-btn" data-opt="D">D. "true"</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="43" data-mod="m8" data-answer="A" data-explain="The ! (NOT) operator flips true to false.">
+            <p class="question-prompt">43. If reserved is true, what does !reserved evaluate to?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. false</button>
+              <button type="button" class="option-btn" data-opt="B">B. true</button>
+              <button type="button" class="option-btn" data-opt="C">C. undefined</button>
+              <button type="button" class="option-btn" data-opt="D">D. 0</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+
+          <div class="question-block" data-qid="44" data-mod="m8" data-answer="B" data-explain="console.log() only prints a value to the console; it does not return a value to the caller.">
+            <p class="question-prompt">44. Does printing a value with console.log() inside a function return that value to the caller?</p>
+            <div class="options-list">
+              <button type="button" class="option-btn" data-opt="A">A. Yes, always</button>
+              <button type="button" class="option-btn" data-opt="B">B. No, only return sends a value back</button>
+              <button type="button" class="option-btn" data-opt="C">C. Yes, if it is a number</button>
+              <button type="button" class="option-btn" data-opt="D">D. Only with const</button>
+            </div>
+            <div class="feedback-msg"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ANSWER KEY -->
+      <details id="answer-key" class="answer-key">
+        <summary>
+          <span>Practice Answer Key and Explanations (All 44 Questions)</span>
+          <span style="color: var(--accent); font-size: var(--text-sm);">Click to expand</span>
+        </summary>
+                                <div class="key-grid">
+          <div><strong>1. A</strong> — A named file can be staged independently with git add profile.html, leaving the other two files out of the commit.</div>
+          <div><strong>2. B</strong> — A local commit only records history on your machine; it must be pushed to update the remote repository.</div>
+          <div><strong>3. C</strong> — git fetch origin updates your local knowledge of branches on GitHub, and git checkout switches your folder to that branch.</div>
+          <div><strong>4. B</strong> — git merge only combines branches locally locally; you still need git push origin main to update GitHub online.</div>
+          <div><strong>5. A</strong> — U stands for Untracked, meaning a brand-new file that Git has never committed before.</div>
+          <div><strong>6. D</strong> — git log --oneline lists your commit checkpoints and their short IDs so you can check out an older version.</div>
+          <div><strong>7. C</strong> — An extranet extends restricted organizational access to authorized outsiders such as external suppliers.</div>
+          <div><strong>8. D</strong> — 404 indicates the server was reached and responded, but the requested resource could not be found.</div>
+          <div><strong>9. C</strong> — 403 Forbidden means the server understood the request but refuses to grant access.</div>
+          <div><strong>10. B</strong> — HTTPS encrypts data with TLS/SSL (like a locked box), whereas HTTP sends plain text (like a postcard).</div>
+          <div><strong>11. A</strong> — In https://portal.example.edu/classes/schedule, portal.example.edu is the hostname (server address or domain).</div>
+          <div><strong>12. D</strong> — 200 OK means the HTTP request succeeded and the server returned the requested resource.</div>
+          <div><strong>13. B</strong> — The Internet is the global network of networks, while the Web is the service that delivers linked documents over it.</div>
+          <div><strong>14. A</strong> — An intranet is a private internal network restricted to employees inside an organization.</div>
+          <div><strong>15. B</strong> — Inside a <dl> description list, <dt> defines the term and <dd> provides its description.</div>
+          <div><strong>16. A</strong> — The #fragment in href must match the destination element's exact id value.</div>
+          <div><strong>17. B</strong> — usemap='#campus' on an <img> connects to <map name='campus'>, and <area> defines each clickable region.</div>
+          <div><strong>18. C</strong> — The alt attribute provides alternative text if the image fails to load and for screen readers.</div>
+          <div><strong>19. B</strong> — <ol> creates a numbered (ordered) list, whereas <ul> creates a bulleted (unordered) list.</div>
+          <div><strong>20. B</strong> — The label's for attribute must match the input's id attribute (phone).</div>
+          <div><strong>21. B</strong> — An <aside> marks supplementary content related to the main content, such as a sidebar of tips.</div>
+          <div><strong>22. A</strong> — POST sends form data in the request body instead of placing it in the URL query string.</div>
+          <div><strong>23. D</strong> — For radio groups, all buttons must share the same name and have distinct values so only one can be selected.</div>
+          <div><strong>24. C</strong> — type="button" has no default submit action; type="submit" submits the form.</div>
+          <div><strong>25. D</strong> — A space between .events and h2 indicates a descendant relationship (h2 elements inside class='events').</div>
+          <div><strong>26. A</strong> — A shared external CSS file and a reusable class keep the design in one maintainable place.</div>
+          <div><strong>27. C</strong> — A comma separates multiple selectors (h2, p) so the rule applies to both.</div>
+          <div><strong>28. B</strong> — A dot (.) selects a class, and a hash (#) selects an ID.</div>
+          <div><strong>29. A</strong> — p.card (no space) selects <p> elements that also have class="card".</div>
+          <div><strong>30. C</strong> — With content-box, add left and right sides: 180 + 12 + 12 + 1 + 1 = 206px.</div>
+          <div><strong>31. B</strong> — Both .info and .urgent are class selectors (equal specificity), so the later .urgent rule wins.</div>
+          <div><strong>32. D</strong> — With border-box, the declared width (180px) already includes padding and border, so border-to-border width stays 180px.</div>
+          <div><strong>33. A</strong> — An ID selector (#event) has higher specificity than a class selector (.highlight), so navy wins.</div>
+          <div><strong>34. C</strong> — Margin is the empty space outside the border; padding is inside the border.</div>
+          <div><strong>35. D</strong> — Number("12") turns "12" into the numeric value 12, so 12 + 8 = 20 (a number, not a string).</div>
+          <div><strong>36. B</strong> — 10 is a number and "10" is a string. Strict equality (===) returns false when types differ.</div>
+          <div><strong>37. C</strong> — Because "25" is a string, + concatenates them into "255" instead of adding numbers.</div>
+          <div><strong>38. B</strong> — const creates a binding that cannot be reassigned, whereas let can be reassigned.</div>
+          <div><strong>39. D</strong> — A variable declared without a value (or a function with no return) has the value undefined.</div>
+          <div><strong>40. C</strong> — Both requirements must hold (&&), and "fewer than three" excludes 3 (< 3).</div>
+          <div><strong>41. A</strong> — A function with no explicit return statement gives undefined when its result is assigned to a variable.</div>
+          <div><strong>42. B</strong> — With || (OR), only one side needs to be true. Since isAdmin is true, access is granted.</div>
+          <div><strong>43. A</strong> — The ! (NOT) operator flips true to false.</div>
+          <div><strong>44. B</strong> — console.log() only prints a value to the console; it does not return a value to the caller.</div>
+        </div>
+      </details>
+    </main>
+  </div>
+
+  <script>
+    // Track score & per-module progress
+    const solvedMap = {};
+    const scoreReadout = document.getElementById('scoreReadout');
+
+    function updateProgress() {
+      const totalQuestions = document.querySelectorAll('.question-block').length;
+      const totalCorrect = Object.values(solvedMap).filter(Boolean).length;
+      scoreReadout.textContent = `Score: ${totalCorrect} / ${totalQuestions}`;
+
+      const modCounts = { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, m6: 0, m7: 0, m8: 0 };
+      const modTotals = { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, m6: 0, m7: 0, m8: 0 };
+      document.querySelectorAll('.question-block').forEach((qb) => {
+        modTotals[qb.dataset.mod] += 1;
+        if (solvedMap[qb.dataset.qid]) {
+          modCounts[qb.dataset.mod] += 1;
+        }
+      });
+      document.querySelectorAll('.q-status').forEach((el) => {
+        const mod = el.dataset.mod;
+        el.textContent = `${modCounts[mod]}/${modTotals[mod]}`;
+      });
+    }
+    updateProgress();
+
+    document.querySelectorAll('.question-block').forEach((qb) => {
+      const qid = qb.dataset.qid;
+      const answer = qb.dataset.answer;
+      const explain = qb.dataset.explain;
+      const feedback = qb.querySelector('.feedback-msg');
+      const buttons = qb.querySelectorAll('.option-btn');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+          if (btn.dataset.opt === answer) {
+            btn.classList.add('is-correct');
+            feedback.className = 'feedback-msg ok';
+            feedback.textContent = 'Correct! ' + explain;
+            solvedMap[qid] = true;
+          } else {
+            btn.classList.add('is-wrong');
+            feedback.className = 'feedback-msg err';
+            feedback.textContent = 'Not quite — try again. Hint: ' + explain;
+            solvedMap[qid] = false;
+          }
+          updateProgress();
+        });
+      });
+    });
+
+    // Clear All Answers & Shuffle Questions in place (stay on current view & scroll position)
+    document.getElementById('btnReset').addEventListener('click', () => {
+      Object.keys(solvedMap).forEach((k) => delete solvedMap[k]);
+      document.querySelectorAll('.option-btn').forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+      document.querySelectorAll('.feedback-msg').forEach((f) => {
+        f.className = 'feedback-msg';
+        f.textContent = '';
+      });
+
+      // Shuffle questions within each module's quiz section
+      document.querySelectorAll('.quiz-section').forEach((section) => {
+        const blocks = Array.from(section.querySelectorAll('.question-block'));
+        for (let i = blocks.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+        }
+        blocks.forEach((b) => section.appendChild(b));
+      });
+
+      // Shuffle choices within each question and re-label A, B, C, D
+      const letters = ['A', 'B', 'C', 'D'];
+      document.querySelectorAll('.question-block .options-list').forEach((list) => {
+        const opts = Array.from(list.querySelectorAll('.option-btn'));
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        opts.forEach((btn, idx) => {
+          btn.textContent = btn.textContent.replace(/^[A-D]\.\s*/, `${letters[idx]}. `);
+          list.appendChild(btn);
+        });
+      });
+
+      // Renumber visible question prompts sequentially 1..26
+      document.querySelectorAll('.question-block .question-prompt').forEach((p, idx) => {
+        p.textContent = p.textContent.replace(/^\d+\./, `${idx + 1}.`);
+      });
+
+      updateProgress();
+    });
+
+    // View Mode Toggle: Full Study (left) vs Q&A Practice (right)
+    const btnStudy = document.getElementById('btnStudy');
+    const btnQuiz = document.getElementById('btnQuiz');
+
+    btnStudy.addEventListener('click', () => {
+      document.body.classList.remove('quiz-only');
+      document.body.classList.add('study-only');
+      btnStudy.setAttribute('aria-pressed', 'true');
+      btnQuiz.setAttribute('aria-pressed', 'false');
+    });
+
+    btnQuiz.addEventListener('click', () => {
+      document.body.classList.remove('study-only');
+      document.body.classList.add('quiz-only');
+      btnStudy.setAttribute('aria-pressed', 'false');
+      btnQuiz.setAttribute('aria-pressed', 'true');
+    });
+
+    // Interactive Box Model Calculator
+    const bmSizing = document.getElementById('bmSizing');
+    const bmWidth = document.getElementById('bmWidth');
+    const bmPadding = document.getElementById('bmPadding');
+    const bmBorder = document.getElementById('bmBorder');
+    const bmLabel = document.getElementById('bmLabel');
+    const bmOutput = document.getElementById('bmOutput');
+
+    function updateBoxModel() {
+      const sizing = bmSizing.value;
+      const w = Number(bmWidth.value) || 0;
+      const p = Number(bmPadding.value) || 0;
+      const b = Number(bmBorder.value) || 0;
+
+      if (sizing === 'content-box') {
+        const total = w + p * 2 + b * 2;
+        bmLabel.textContent = `Content: ${w}px`;
+        bmOutput.innerHTML =
+          `Mode: <code>content-box</code><br>` +
+          `Formula: ${w} + (${p} × 2) + (${b} × 2)<br>` +
+          `Border-to-border width: <strong>${total}px</strong>`;
+      } else {
+        const content = Math.max(0, w - p * 2 - b * 2);
+        bmLabel.textContent = `Content: ${content}px`;
+        bmOutput.innerHTML =
+          `Mode: <code>border-box</code><br>` +
+          `Declared width includes padding & border<br>` +
+          `Border-to-border width: <strong>${w}px</strong>`;
+      }
+    }
+
+    [bmSizing, bmWidth, bmPadding, bmBorder].forEach((el) => {
+      el.addEventListener('input', updateBoxModel);
+    });
+    updateBoxModel();
+
+    // Highlight active section in roadmap on scroll
+    const modules = document.querySelectorAll('.module');
+    const navLinks = document.querySelectorAll('.roadmap-links a[href^="#m"]');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < 100) {
+          navLinks.forEach((a) => a.classList.remove('active'));
+          return;
+        }
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((a) => {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -65% 0px' }
+    );
+    modules.forEach((m) => observer.observe(m));
+    window.addEventListener('scroll', () => {
+      if (window.scrollY < 100) {
+        navLinks.forEach((a) => a.classList.remove('active'));
+      }
+    }, { passive: true });
+
+    // Color-code terminal commands ($), comments (#), and automated terminal output
+    document.querySelectorAll('pre code').forEach((block) => {
+      const text = block.textContent;
+      if (!text.includes('$ ')) return;
+      const lines = text.split('\n').map((line) => {
+        const escaped = line
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        const trimmed = line.trimStart();
+        if (trimmed.startsWith('#')) {
+          return `<span class="term-comment">${escaped}</span>`;
+        }
+        if (trimmed.startsWith('$ ')) {
+          return `<span class="term-cmd">${escaped}</span>`;
+        }
+        if (trimmed.length > 0) {
+          return `<span class="term-out">${escaped}</span>`;
+        }
+        return escaped;
+      });
+      block.innerHTML = lines.join('\n');
+    });
+  </script>
+</body>
+</html>
